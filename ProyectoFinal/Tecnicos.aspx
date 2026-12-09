@@ -4,27 +4,45 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <link href="Estilos.css" rel="stylesheet" />
     <title>Mantenimiento de Técnicos</title>
 </head>
 <body>
     <form id="form1" runat="server">
 
-        <h2>Mantenimiento de Técnicos</h2>
+        <h1>Mantenimiento de Técnicos&nbsp;
+            <asp:Button ID="btnVolver1" runat="server" OnClick="Button1_Click" Text="Volver inicio" />
+        </h1>
+        <p>Administración de los técnicos</p>
 
-        <p>
-            ID del técnico:
+        <hr />
+
+        <h3>Información de los técnicos</h3>
+
+            <asp:Label ID="Lidtecnico" runat="server" Text="ID del técnico:"></asp:Label>
+
+            <br />
+
             <asp:TextBox ID="tTecnicoID" runat="server" ReadOnly="true"></asp:TextBox>
-        </p>
 
-        <p>
-            Nombre:
+            <br />
+        <br />
+
+            <asp:Label ID="Lnombre" runat="server" Text="Nombre:"></asp:Label>
+
+            <br />
+
             <asp:TextBox ID="tNombre" runat="server" MaxLength="100"></asp:TextBox>
-        </p>
 
-        <p>
-            Especialidad:
+            <br />
+        <br />
+
+            <asp:Label ID="Lespecialidad" runat="server" Text="Especialidad:"></asp:Label>
+
+            <br />
+
             <asp:TextBox ID="tEspecialidad" runat="server" MaxLength="100"></asp:TextBox>
-        </p>
+        <br />
 
         <p>
             <asp:Button ID="bGuardar" runat="server" Text="Guardar"
@@ -45,7 +63,9 @@
 
         <asp:Label ID="lMensaje" runat="server"></asp:Label>
 
-        <br /><br />
+        <hr />
+
+        <h3>Listado de técnicos</h3>
 
         <asp:GridView ID="gTecnicos" runat="server"
             AutoGenerateColumns="true"

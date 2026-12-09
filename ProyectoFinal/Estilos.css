@@ -1,0 +1,116 @@
+﻿body {
+    font-family: Segoe UI, Arial, sans-serif;
+    background: #eef2f7;
+    color: #25324a;
+    margin: 0;
+    padding: 24px;
+}
+
+form {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 24px 36px 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(31, 58, 95, 0.12);
+}
+
+form.login {
+    max-width: 360px;
+    margin-top: 80px;
+}
+
+h1 {
+    color: #1f3a5f;
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+h3 {
+    color: #1f3a5f;
+    margin-top: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #d5dce8;
+    margin: 18px 0;
+}
+
+input[type=text], input[type=email], input[type=password], input[type=date], select {
+    width: 280px;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border: 1px solid #b9c4d6;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input[type=text]:focus, input[type=email]:focus, input[type=password]:focus, input[type=date]:focus, select:focus {
+    outline: none;
+    border-color: #2f6fd1;
+    box-shadow: 0 0 0 2px rgba(47, 111, 209, 0.2);
+}
+
+input[readonly], input[disabled] {
+    background: #eef2f7;
+}
+
+input[type=submit] {
+    background: #2f6fd1;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    margin-right: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+input[type=submit]:hover {
+    background: #1f56a8;
+}
+
+form.login input[type=text], form.login input[type=password] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+form.login input[type=submit] {
+    width: 100%;
+    margin-right: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+th {
+    background: #1f3a5f;
+    color: #ffffff;
+    text-align: left;
+    padding: 9px 10px;
+}
+
+td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1e7f0;
+}
+
+tr:nth-child(even) td {
+    background: #f6f8fc;
+}
+
+td a {
+    color: #2f6fd1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+span[id$=lMensaje] {
+    color: #b3261e;
+    font-weight: 600;
+}

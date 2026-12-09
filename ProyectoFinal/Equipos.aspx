@@ -5,6 +5,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
+    <link href="Estilos.css" rel="stylesheet" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Mantenimiento de Equipos</title>
 </head>
@@ -12,7 +13,9 @@
     <form id="form1" runat="server">
 
         <div>
-            <h1>Mantenimiento de Equipos</h1>
+            <h1>Mantenimiento de Equipos&nbsp;
+                <asp:Button ID="btnVolver1" runat="server" OnClick="Button1_Click" Text="Volver inicio" />
+            </h1>
             <p>Administración de los equipos registrados</p>
 
             <hr />
@@ -49,7 +52,9 @@
             <asp:DropDownList ID="dUsuarioID" runat="server">
             </asp:DropDownList>
 
-            <br /><br />
+            <br />
+            <br />
+            <br />
 
             <asp:Button ID="bGuardar" runat="server"
                 Text="Guardar" OnClick="bGuardar_Click" />

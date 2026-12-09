@@ -1,15 +1,16 @@
-using System;
-using System.Configuration;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ProyectoFinal.Modelo;
+using ProyectoFinal.Logica;
 
 namespace ProyectoFinal
 {
     public partial class Equipos : System.Web.UI.Page
     {
-        string cs = ConfigurationManager.ConnectionStrings["cn"].ConnectionString;
+        EquipoLN ln = new EquipoLN();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -20,43 +21,28 @@ namespace ProyectoFinal
             }
         }
 
-        // llena la lista desplegable con sp_Usuarios_Consultar
         private void CargarUsuarios()
         {
-            DataTable dt = new DataTable();
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Usuarios_Consultar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UsuarioID", DBNull.Value);
-                new SqlDataAdapter(cmd).Fill(dt);
-            }
-
-            dUsuarioID.DataSource = dt;
+            dUsuarioID.DataSource = new UsuarioLN().Consultar(null);
             dUsuarioID.DataTextField = "Nombre";
             dUsuarioID.DataValueField = "UsuarioID";
             dUsuarioID.DataBind();
             dUsuarioID.Items.Insert(0, new ListItem("Seleccione un usuario", ""));
         }
 
-        // consulta con el procedimiento (DBNull = todos)
-        private DataTable Consultar(object id)
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Equipos_Consultar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@EquipoID", id);
-                new SqlDataAdapter(cmd).Fill(dt);
-            }
-            return dt;
-        }
-
         private void MostrarEquipos()
         {
-            gEquipos.DataSource = Consultar(DBNull.Value);
+            gEquipos.DataSource = ln.Consultar(null);
             gEquipos.DataBind();
+        }
+
+        private Equipo LeerEquipo()
+        {
+            Equipo q = new Equipo();
+            q.TipoEquipo = tTipoEquipo.Text;
+            q.Modelo = tModelo.Text;
+            q.UsuarioID = Convert.ToInt32(dUsuarioID.SelectedValue);
+            return q;
         }
 
         protected void bGuardar_Click(object sender, EventArgs e)
@@ -68,16 +54,7 @@ namespace ProyectoFinal
                 return;
             }
 
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Equipos_Insertar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@TipoEquipo", tTipoEquipo.Text);
-                cmd.Parameters.AddWithValue("@Modelo", tModelo.Text);
-                cmd.Parameters.AddWithValue("@UsuarioID", Convert.ToInt32(dUsuarioID.SelectedValue));
-                cn.Open();
-                cmd.ExecuteNonQuery();
-            }
+            ln.Crear(LeerEquipo());
 
             MostrarEquipos();
             LimpiarCampos();
@@ -96,7 +73,7 @@ namespace ProyectoFinal
 
             int codigo = Convert.ToInt32(tEquipoID.Text);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -123,19 +100,10 @@ namespace ProyectoFinal
                 return;
             }
 
-            int filas;
+            Equipo q = LeerEquipo();
+            q.EquipoID = Convert.ToInt32(tEquipoID.Text);
 
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Equipos_Modificar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@EquipoID", Convert.ToInt32(tEquipoID.Text));
-                cmd.Parameters.AddWithValue("@TipoEquipo", tTipoEquipo.Text);
-                cmd.Parameters.AddWithValue("@Modelo", tModelo.Text);
-                cmd.Parameters.AddWithValue("@UsuarioID", Convert.ToInt32(dUsuarioID.SelectedValue));
-                cn.Open();
-                filas = cmd.ExecuteNonQuery();
-            }
+            int filas = ln.Modificar(q);
 
             if (filas > 0)
             {
@@ -160,14 +128,7 @@ namespace ProyectoFinal
 
             try
             {
-                using (SqlConnection cn = new SqlConnection(cs))
-                {
-                    SqlCommand cmd = new SqlCommand("sp_Equipos_Eliminar", cn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@EquipoID", Convert.ToInt32(tEquipoID.Text));
-                    cn.Open();
-                    filas = cmd.ExecuteNonQuery();
-                }
+                filas = ln.Borrar(Convert.ToInt32(tEquipoID.Text));
             }
             catch (SqlException)
             {
@@ -191,7 +152,7 @@ namespace ProyectoFinal
         {
             int codigo = Convert.ToInt32(gEquipos.SelectedDataKey.Value);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -220,6 +181,11 @@ namespace ProyectoFinal
             tTipoEquipo.Text = "";
             tModelo.Text = "";
             dUsuarioID.SelectedIndex = 0;
+        }
+
+        protected void Button1_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Inicio.aspx");
         }
     }
 }

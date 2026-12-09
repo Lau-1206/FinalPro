@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <connectionStrings>
-  <add name="cn" connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Reparaciones;Integrated Security=True" providerName="System.Data.SqlClient" />
+  <add name="cn" connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ReparacionesDB;Integrated Security=True" providerName="System.Data.SqlClient" />
 </connectionStrings>

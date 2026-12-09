@@ -1,15 +1,16 @@
-using System;
-using System.Configuration;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ProyectoFinal.Modelo;
+using ProyectoFinal.Logica;
 
 namespace ProyectoFinal
 {
     public partial class Tecnicos : System.Web.UI.Page
     {
-        string cs = ConfigurationManager.ConnectionStrings["cn"].ConnectionString;
+        TecnicoLN ln = new TecnicoLN();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -19,24 +20,18 @@ namespace ProyectoFinal
             }
         }
 
-        // consulta con el procedimiento (DBNull = todos)
-        private DataTable Consultar(object id)
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Tecnicos_Consultar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@TecnicoID", id);
-                new SqlDataAdapter(cmd).Fill(dt);
-            }
-            return dt;
-        }
-
         private void MostrarTecnicos()
         {
-            gTecnicos.DataSource = Consultar(DBNull.Value);
+            gTecnicos.DataSource = ln.Consultar(null);
             gTecnicos.DataBind();
+        }
+
+        private Tecnico LeerTecnico()
+        {
+            Tecnico t = new Tecnico();
+            t.Nombre = tNombre.Text;
+            t.Especialidad = tEspecialidad.Text;
+            return t;
         }
 
         protected void bGuardar_Click(object sender, EventArgs e)
@@ -47,15 +42,7 @@ namespace ProyectoFinal
                 return;
             }
 
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Tecnicos_Insertar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Nombre", tNombre.Text);
-                cmd.Parameters.AddWithValue("@Especialidad", tEspecialidad.Text);
-                cn.Open();
-                cmd.ExecuteNonQuery();
-            }
+            ln.Crear(LeerTecnico());
 
             MostrarTecnicos();
             LimpiarCampos();
@@ -74,7 +61,7 @@ namespace ProyectoFinal
 
             int codigo = Convert.ToInt32(tTecnicoID.Text);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -101,18 +88,10 @@ namespace ProyectoFinal
                 return;
             }
 
-            int filas;
+            Tecnico t = LeerTecnico();
+            t.TecnicoID = Convert.ToInt32(tTecnicoID.Text);
 
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Tecnicos_Modificar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@TecnicoID", Convert.ToInt32(tTecnicoID.Text));
-                cmd.Parameters.AddWithValue("@Nombre", tNombre.Text);
-                cmd.Parameters.AddWithValue("@Especialidad", tEspecialidad.Text);
-                cn.Open();
-                filas = cmd.ExecuteNonQuery();
-            }
+            int filas = ln.Modificar(t);
 
             if (filas > 0)
             {
@@ -137,14 +116,7 @@ namespace ProyectoFinal
 
             try
             {
-                using (SqlConnection cn = new SqlConnection(cs))
-                {
-                    SqlCommand cmd = new SqlCommand("sp_Tecnicos_Eliminar", cn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@TecnicoID", Convert.ToInt32(tTecnicoID.Text));
-                    cn.Open();
-                    filas = cmd.ExecuteNonQuery();
-                }
+                filas = ln.Borrar(Convert.ToInt32(tTecnicoID.Text));
             }
             catch (SqlException)
             {
@@ -168,7 +140,7 @@ namespace ProyectoFinal
         {
             int codigo = Convert.ToInt32(gTecnicos.SelectedDataKey.Value);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -195,6 +167,11 @@ namespace ProyectoFinal
             tTecnicoID.Text = "";
             tNombre.Text = "";
             tEspecialidad.Text = "";
+        }
+
+        protected void Button1_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Inicio.aspx");
         }
     }
 }

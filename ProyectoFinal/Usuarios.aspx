@@ -4,6 +4,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
+    <link href="Estilos.css" rel="stylesheet" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Mantenimiento de Usuarios</title>
 </head>
@@ -11,7 +12,9 @@
     <form id="form1" runat="server">
 
         <div>
-            <h1>Mantenimiento de Usuarios</h1>
+            <h1>Mantenimiento de Usuarios&nbsp;
+                <asp:Button ID="btnVolver2" runat="server" OnClick="Button1_Click" Text="Volver inicio" />
+            </h1>
             <p>Administración de los usuarios del sistema</p>
 
             <hr />
@@ -47,6 +50,8 @@
             <br />
             <asp:TextBox ID="tTelefono" runat="server"
                 MaxLength="20"></asp:TextBox>
+
+            <br />
 
             <br /><br />
 

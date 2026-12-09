@@ -1,15 +1,16 @@
-using System;
-using System.Configuration;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ProyectoFinal.Modelo;
+using ProyectoFinal.Logica;
 
 namespace ProyectoFinal
 {
     public partial class Usuarios : System.Web.UI.Page
     {
-        string cs = ConfigurationManager.ConnectionStrings["cn"].ConnectionString;
+        UsuarioLN ln = new UsuarioLN();
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -19,24 +20,19 @@ namespace ProyectoFinal
             }
         }
 
-        // consulta con el procedimiento (DBNull = todos)
-        private DataTable Consultar(object id)
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection cn = new SqlConnection(cs))
-            {
-                SqlCommand cmd = new SqlCommand("sp_Usuarios_Consultar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UsuarioID", id);
-                new SqlDataAdapter(cmd).Fill(dt);
-            }
-            return dt;
-        }
-
         private void MostrarUsuarios()
         {
-            gUsuarios.DataSource = Consultar(DBNull.Value);
+            gUsuarios.DataSource = ln.Consultar(null);
             gUsuarios.DataBind();
+        }
+
+        private Usuario LeerUsuario()
+        {
+            Usuario u = new Usuario();
+            u.Nombre = tNombre.Text;
+            u.Correo = tCorreo.Text;
+            u.Telefono = tTelefono.Text;
+            return u;
         }
 
         protected void bGuardar_Click(object sender, EventArgs e)
@@ -47,15 +43,14 @@ namespace ProyectoFinal
                 return;
             }
 
-            using (SqlConnection cn = new SqlConnection(cs))
+            try
             {
-                SqlCommand cmd = new SqlCommand("sp_Usuarios_Insertar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Nombre", tNombre.Text);
-                cmd.Parameters.AddWithValue("@CorreoElectronico", tCorreo.Text);
-                cmd.Parameters.AddWithValue("@Telefono", tTelefono.Text);
-                cn.Open();
-                cmd.ExecuteNonQuery();
+                ln.Crear(LeerUsuario());
+            }
+            catch (SqlException)
+            {
+                lMensaje.Text = "Ese correo ya está registrado.";
+                return;
             }
 
             MostrarUsuarios();
@@ -68,7 +63,7 @@ namespace ProyectoFinal
         {
             int codigo = Convert.ToInt32(gUsuarios.SelectedDataKey.Value);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -88,7 +83,7 @@ namespace ProyectoFinal
 
             int codigo = Convert.ToInt32(tUsuarioID.Text);
 
-            DataTable dt = Consultar(codigo);
+            DataTable dt = ln.Consultar(codigo);
 
             if (dt.Rows.Count > 0)
             {
@@ -109,18 +104,19 @@ namespace ProyectoFinal
                 return;
             }
 
+            Usuario u = LeerUsuario();
+            u.UsuarioID = Convert.ToInt32(tUsuarioID.Text);
+
             int filas;
 
-            using (SqlConnection cn = new SqlConnection(cs))
+            try
             {
-                SqlCommand cmd = new SqlCommand("sp_Usuarios_Modificar", cn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UsuarioID", Convert.ToInt32(tUsuarioID.Text));
-                cmd.Parameters.AddWithValue("@Nombre", tNombre.Text);
-                cmd.Parameters.AddWithValue("@CorreoElectronico", tCorreo.Text);
-                cmd.Parameters.AddWithValue("@Telefono", tTelefono.Text);
-                cn.Open();
-                filas = cmd.ExecuteNonQuery();
+                filas = ln.Modificar(u);
+            }
+            catch (SqlException)
+            {
+                lMensaje.Text = "Ese correo ya está registrado.";
+                return;
             }
 
             if (filas > 0)
@@ -146,14 +142,7 @@ namespace ProyectoFinal
 
             try
             {
-                using (SqlConnection cn = new SqlConnection(cs))
-                {
-                    SqlCommand cmd = new SqlCommand("sp_Usuarios_Eliminar", cn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@UsuarioID", Convert.ToInt32(tUsuarioID.Text));
-                    cn.Open();
-                    filas = cmd.ExecuteNonQuery();
-                }
+                filas = ln.Borrar(Convert.ToInt32(tUsuarioID.Text));
             }
             catch (SqlException)
             {
@@ -193,6 +182,11 @@ namespace ProyectoFinal
             tNombre.Text = "";
             tCorreo.Text = "";
             tTelefono.Text = "";
+        }
+
+        protected void Button1_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Inicio.aspx");
         }
     }
 }

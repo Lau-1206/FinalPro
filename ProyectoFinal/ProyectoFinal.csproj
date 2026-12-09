@@ -67,13 +67,32 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Asignaciones.aspx" />
+    <Content Include="DetallesReparaciones.aspx" />
     <Content Include="Equipos.aspx" />
+    <Content Include="Estilos.css" />
     <Content Include="Inicio.aspx" />
+    <Content Include="Login.aspx" />
+    <Content Include="Reparaciones.aspx" />
     <Content Include="Tecnicos.aspx" />
     <Content Include="Usuarios.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Asignaciones.aspx.cs">
+      <DependentUpon>Asignaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Asignaciones.aspx.designer.cs">
+      <DependentUpon>Asignaciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DetallesReparaciones.aspx.cs">
+      <DependentUpon>DetallesReparaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DetallesReparaciones.aspx.designer.cs">
+      <DependentUpon>DetallesReparaciones.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Equipos.aspx.cs">
       <DependentUpon>Equipos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -88,7 +107,35 @@
     <Compile Include="Inicio.aspx.designer.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logica\Datos.cs" />
+    <Compile Include="Logica\LoginLN.cs" />
+    <Compile Include="Logica\UsuarioLN.cs" />
+    <Compile Include="Logica\EquipoLN.cs" />
+    <Compile Include="Logica\TecnicoLN.cs" />
+    <Compile Include="Logica\ReparacionLN.cs" />
+    <Compile Include="Logica\DetalleLN.cs" />
+    <Compile Include="Logica\AsignacionLN.cs" />
+    <Compile Include="Modelo\Usuario.cs" />
+    <Compile Include="Modelo\Equipo.cs" />
+    <Compile Include="Modelo\Tecnico.cs" />
+    <Compile Include="Modelo\Reparacion.cs" />
+    <Compile Include="Modelo\Detalle.cs" />
+    <Compile Include="Modelo\Asignacion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reparaciones.aspx.cs">
+      <DependentUpon>Reparaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Reparaciones.aspx.designer.cs">
+      <DependentUpon>Reparaciones.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Tecnicos.aspx.cs">
       <DependentUpon>Tecnicos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
